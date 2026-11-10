@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" id="cor-barra" content="#E9EDF1">
+<meta name="apple-mobile-web-app-title" content="eLogística">
+<meta name="application-name" content="eLogística">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="robots" content="noindex, nofollow">
 <title>eLogística</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzEyMTgxNSIvPjxwYXRoIGQ9Ik05LjYgMTYuNGgxMi42YTYuNCA2LjQgMCAxIDAtMS45IDQuOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN0NDN0EwIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+Cg==">
@@ -113,10 +117,11 @@ button{cursor:pointer}
 .card{background:var(--paper);border-radius:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:22px}
 
 .li{font-size:16px;display:flex;align-items:center}
-.visor{width:100%;font-family:var(--f-mono);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;background:var(--visor);color:var(--visor-out);border:0;border-radius:10px;padding:10px 14px;text-align:right;margin:6px 0}
-.visor.in{color:var(--visor-in)}
-.visor.neutral{color:var(--visor-neutral)}
-.visor::placeholder{color:#8C95A1}
+.visor{width:100%;font-family:var(--f-mono);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;text-align:left;margin:6px 0}
+.visor.in{color:var(--ink)}
+.visor.neutral{color:var(--ink)}
+.visor::placeholder{color:var(--muted);font-weight:400}
+.visor:focus{border-color:var(--ok);outline:2px solid color-mix(in srgb,var(--ok) 35%,transparent);outline-offset:1px}
 
 .step{display:grid;grid-template-columns:38px 1fr 38px;align-items:center;border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}
 .step button{height:40px;border:0;background:transparent;font-size:18px;color:var(--muted)}
@@ -784,6 +789,31 @@ body.travada{overflow:hidden}
 .pcard.parc{box-shadow:var(--shadow), inset 0 0 0 2px var(--ok)}
 .step :disabled{opacity:.35;cursor:not-allowed}
 @media screen and (max-width:860px){.pitens.parc li{grid-template-columns:minmax(0,1fr) 144px}.pcard .row .link[data-act="parcabre"]{min-height:44px}}
+.rq small{display:block;font-family:var(--f-sans,inherit);font-size:12px;font-weight:600;color:var(--muted);text-align:right;line-height:1.1}
+.bcel{margin:4px 0 0}
+.gacoes{display:flex;gap:12px}
+.cadbusca{width:100%;margin:0 0 16px}
+.ptile[hidden],.tbmat .tr[hidden]{display:none}
+@media screen and (max-width:860px){
+  .gbar .sp{display:none}.gacoes{flex-basis:100%}.gacoes .btn{flex:1}
+  .pgrid{display:block}.pgrid .ptile{background:none;border-radius:0;padding:12px 0;border-top:1px solid var(--line2)}.pgrid .ptile:first-child{border-top:0}
+}
+@media screen and (max-width:860px){
+  /* alvos de toque de 44 px nos links, seletores e botões secundários */
+  button.link,a.link{min-height:44px;display:inline-flex;align-items:center}
+  .btn{min-height:44px}
+  .seg button,.seg3 button{min-height:44px}
+  .gbar select,.relsel select,select{min-height:44px}
+  .lsenha button{min-height:44px}
+  /* letra mínima de 13 px nas abas, cartões e etiquetas */
+  .tabs button{font-size:13px}
+  html body .kpis .kl,html body .kpis .ks,html body .kpi .kl,html body .kpi .ks,html body .tb .th,html body .kl,html body .ks,html body .tag,html body .rnm small,html body .erow .sit i,html body .sit i,html body .pchip small,html body .invrow .ism,html body .erow .em small,html body .gbar label,html body .mini-cols small,html body .rank .bn small,html body .rq small{font-size:13px}
+  .mtop .row .link[data-act="tema"]{min-width:44px;justify-content:center}
+  .zbtn,.zsel{min-height:44px}
+  /* Início com número ímpar de cartões: o último ocupa a linha inteira */
+  .kpis>.kpi:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media screen and (max-width:340px){.tabs button{font-size:12px}}
 .bveu{position:fixed;inset:0;background:rgba(10,14,20,.45);z-index:60}
 .bsheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--paper);border-radius:22px 22px 0 0;padding:14px 16px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px}
 .bsh{margin:0 0 4px;font-weight:700;text-align:center}.bsheet .link{align-self:center;padding:10px}
@@ -939,13 +969,16 @@ async function lerTudo(mk){
   for(let k=0;k<ini.length;k+=4){const lote=await Promise.all(ini.slice(k,k+4).map(i=>mk(false).range(i,i+P-1).then(chk)));for(const d of lote){out.push(...d);ult=d}}
   return ult.length<P?out:seq((ini.length?ini[ini.length-1]:0)+P);
 }
-const UI={view:'carregando',undo:null,copyfb:false,ped:null,ent:null,entVolta:null,mat:null,corr:false,cad:null,mf:'todos',mbusca:'',mrtab:'pessoas',mmes:null,muso:'semana',mpes:null,mper:'todos',mtp:'todos',mmais:false};
+const UI={view:'carregando',undo:null,copyfb:false,ped:null,ent:null,entVolta:null,mat:null,corr:false,cad:null,mf:'todos',mbusca:'',mrtab:'pessoas',mmes:null,muso:'semana',mpes:null,mper:'',mtp:'todos',mmais:false};
 function weekStart(d){const x=parse(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return iso(x)}
 function temaEscuro(){const a=document.documentElement.getAttribute('data-theme');if(a)return a==='dark';return !!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
 
 /* ---------- views ---------- */
 function navBtn(v,t,i,al,n){return `<button data-act="go" data-v="${v}" ${UI.view===v||(al||[]).indexOf(UI.view)>=0?'aria-current="page"':''}>${ic(i)}<span>${t}</span>${n?`<b class="bdg">${n}</b>`:''}</button>`}
-function vTop(){return `<header class="mtop"><div class="logo"><span>e</span>Logística</div><div class="row"><button class="link" data-act="menu" aria-expanded="${!!UI.menu}">${ic(UI.menu?'fechar':'menu')}<span>${UI.menu?'Fechar':'Menu'}</span></button></div>${UI.menu?`<nav class="mmenu" aria-label="Menu"><button data-act="go" data-v="m-cad">${ic('cad')}Cadastros</button><button data-act="go" data-v="s-acessos">${ic('usuarios')}Usuários e acessos</button><button data-act="tema">${ic(temaEscuro()?'sol':'lua')}${temaEscuro()?'Modo claro':'Modo escuro'}</button><button data-act="sair">${ic('sair')}Sair${PERF&&PERF.nome?' ('+esc(PERF.nome)+')':''}</button></nav>`:''}</header>`}
+function vTop(){
+  /* quem não tem Cadastros nem Acessos: o menu teria só Modo escuro e Sair, então eles ficam direto no topo */
+  if(logado&&!permitido('m-cad')&&!permitido('s-acessos'))return `<header class="mtop"><div class="logo"><span>e</span>Logística</div><div class="row"><button class="link" data-act="tema" aria-label="${temaEscuro()?'Modo claro':'Modo escuro'}">${ic(temaEscuro()?'sol':'lua')}</button><button class="link" data-act="sair">${ic('sair')}<span>Sair</span></button></div></header>`;
+  return `<header class="mtop"><div class="logo"><span>e</span>Logística</div><div class="row"><button class="link" data-act="menu" aria-expanded="${!!UI.menu}">${ic(UI.menu?'fechar':'menu')}<span>${UI.menu?'Fechar':'Menu'}</span></button></div>${UI.menu?`<nav class="mmenu" aria-label="Menu"><button data-act="go" data-v="m-cad">${ic('cad')}Cadastros</button><button data-act="go" data-v="s-acessos">${ic('usuarios')}Usuários e acessos</button><button data-act="tema">${ic(temaEscuro()?'sol':'lua')}${temaEscuro()?'Modo claro':'Modo escuro'}</button><button data-act="sair">${ic('sair')}Sair${PERF&&PERF.nome?' ('+esc(PERF.nome)+')':''}</button></nav>`:''}</header>`}
 /* Tira tab e quebra de linha e impede que a planilha leia o texto como fórmula */
 const celula=c=>{c=String(c).replace(/[\t\r\n]+/g,' ').trim();return /^-?\d+([.,]\d+)?$/.test(c)?c:/^[=+\-@]/.test(c)?"'"+c:c};
 function vEntrar(){
@@ -964,6 +997,8 @@ function render(){
   const corpo=UI.view==='s-acessos'?vAcessos():vMat();
   app.innerHTML=`<div class="app">${vMRail()}<main class="main" id="main" tabindex="-1">${vTop()}<div class="wrap${wide?' wide':''}">${corpo}</div></main>${vMTabs()}</div>${UI.repf&&M.pronto?vRepDialog():''}`;
   document.body.classList.toggle('travada',!!(UI.repf&&M.pronto));
+  {const c=document.getElementById('cor-barra');if(c)c.setAttribute('content',temaEscuro()?'#0E1116':'#E9EDF1')}
+  if(UI.view==='m-cad'&&UI.cadBusca)filtraCad();
   {const t=document.getElementById('toast');if(t&&!t.hidden)sobeToast(t)}
   podar();
 }
@@ -1056,11 +1091,13 @@ function vPCard(g){
   const p=pesDe(g.pes),c=cobre(g),todos=!c.falta.length,ob=g.itens.find(i=>i.obs);
   let h=`<article class="pcard"><div><p class="pnome">${esc(p.nome)}${p.setor?` <span>· ${esc(p.setor)}</span>`:''}</p><p class="ps">Pedido de ${dl(g.date)}${ob?' · '+esc(ob.obs):''}</p></div>`;
   h+=`<ul class="pitens">${g.itens.map(it=>{const m=matDe(it.mat),f=c.falta.find(x=>x.it.id===it.id);return `<li><span class="pq">${un(it.q)}</span><span class="pn">${esc(m.nome)}</span><span class="pt${f?' falta':''}">${f?(f.tem>0?'Estoque: só '+un(f.tem):'Estoque zerado'):'Estoque: '+un(m.saldo)}</span></li>`}).join('')}</ul>`;
-  if(!todos)h+=`<p class="paviso">${c.falta.map(f=>`Faltam ${un(f.it.q-f.tem)} de ${esc(matDe(f.it.mat).nome)}`).join('. ')}.${c.ok.length?' Dá para entregar o resto agora; o que faltar continua aqui.':''}</p>`;
+  /* tem algo para entregar agora? (estoque de pelo menos um item) */
+  const temAlgo=g.itens.some(it=>matDe(it.mat).saldo>0);
+  if(!todos)h+=`<p class="paviso">${c.falta.map(f=>`Faltam ${un(f.it.q-f.tem)} de ${esc(matDe(f.it.mat).nome)}`).join('. ')}.${temAlgo?' Entregue o que tem agora e escolha se o resto fica para depois ou é cancelado.':' Nada deste pedido tem estoque agora.'}</p>`;
   h+='<div class="row">';
-  if(todos)h+=`<button class="btn sm" data-act="entregar" data-g="${g.id}">Entregar tudo</button>`;
-  else{if(c.ok.length)h+=`<button class="btn sm" data-act="entregarok" data-g="${g.id}">Entregar o que tem</button>`;h+=`<button class="btn ghost sm" data-act="entregar" data-g="${g.id}">Entregar tudo mesmo assim</button>`}
-  h+=`<button class="link" data-act="parcabre" data-g="${g.id}">Entregar a menos</button><span class="sp"></span><button class="link danger" data-act="cancelped" data-g="${g.id}">Cancelar pedido</button></div></article>`;
+  if(todos)h+=`<button class="btn sm" data-act="entregar" data-g="${g.id}">Entregar tudo</button><button class="link" data-act="parcabre" data-g="${g.id}">Entregar a menos</button>`;
+  else if(temAlgo)h+=`<button class="btn sm" data-act="parcabre" data-g="${g.id}">Entregar o que tem</button>`;
+  h+=`<span class="sp"></span><button class="link danger" data-act="cancelped" data-g="${g.id}">Cancelar pedido</button></div></article>`;
   return h;
 }
 /* ---------- Entregar a menos (consulta 26) ---------- */
@@ -1115,14 +1152,16 @@ function vMAnotar(){
 function listaPed(){
   const b=semAc(UI.ped.busca).trim();
   const ms=M.mats.filter(m=>m.ativo&&(!b||semAc(m.nome).indexOf(b)>=0||String(m.codigo==null?'':m.codigo)===b));
-  return ms.length?ms.map(linhaPed).join(''):'<p class="semnada">Nenhum material com esse nome.</p>';
+  /* os que dá para pedir primeiro; os de estoque zerado no fim */
+  const ord=[...ms.filter(m=>!acabou(m)),...ms.filter(acabou)];
+  return ord.length?ord.map(linhaPed).join(''):'<p class="semnada">Nenhum material com esse nome.</p>';
 }
 const acabou=m=>m.saldo<=0;
 const txtEst=(m,q,teto)=>acabou(m)?'Estoque zerado':q>m.saldo||teto?`Só tem ${un(m.saldo)} em estoque`:'Estoque: '+un(m.saldo);
 /* o pedido não pode passar do que tem em estoque */
 const maxPed=m=>Math.max(0,m.saldo);
 /* solicitações de reposição (consulta 24) */
-const podeRepor=()=>pode('mat.repor','editar')&&!!(M&&M.repos);
+const podeRepor=()=>pode('mat.repor','editar')&&!pode('mat.painel','ver')&&!!(M&&M.repos);
 const repoPend=id=>M.repos?M.repos.find(r=>r.mat===id&&r.status==='pendente')||null:null;
 const quandoBR=t=>{const d=String(t||'').slice(0,10);return d?dataBR(d).slice(0,5):''};
 function botaoRepor(m,curto){const pd=repoPend(m.id);
@@ -1237,17 +1276,19 @@ const urgRepo=m=>m.saldo<=0?'acabou':m.min&&m.saldo<m.min/2?'quase':'baixo';
 const porUrgencia=ms=>ms.slice().sort((a,b)=>['acabou','quase','baixo'].indexOf(urgRepo(a))-['acabou','quase','baixo'].indexOf(urgRepo(b))||(a.min?a.saldo/a.min:1)-(b.min?b.saldo/b.min:1)||porNome(a,b));
 function listaRepoSimples(ms){
   return `<div class="rlista">${ms.map(m=>{const u=urgRepo(m),ab=UI.repoab===m.id,mx=m.max!=null?m.max:m.min,w=mx?Math.max(0,Math.min(100,m.saldo/mx*100)):0,mk=mx&&m.min?Math.min(100,m.min/mx*100):0;
-    return `<button class="rln${ab?' aberto':''}" data-act="repoabre" data-id="${m.id}" aria-expanded="${ab}"><span class="rdot ${u}" aria-hidden="true"></span><span class="rnm">${esc(m.nome)}${u!=='baixo'||repoPend(m.id)?`<small class="${u}">${u==='acabou'?'estoque zerado':u==='quase'?'quase acabando':''}${repoPend(m.id)?`${u!=='baixo'?' · ':''}<span class="sol">reposição solicitada</span>`:''}</small>`:''}</span><span class="rq" aria-label="pedir ${un(comprar(m))}">${un(comprar(m))}</span></button>${ab?`<div class="rdet"><div class="rbar"><i class="${u}" style="width:${w.toFixed(0)}%"></i>${mk?`<em style="left:${mk.toFixed(0)}%"></em>`:''}</div><p><span>Tem <b>${un(Math.max(0,m.saldo))}</b></span><span>Mínimo <b>${un(m.min)}</b></span>${m.max!=null?`<span>Máximo <b>${un(m.max)}</b></span>`:''}</p>${podeRepor()?`<div class="rdac">${botaoRepor(m)}</div>`:''}</div>`:''}`}).join('')}</div>`;
+    return `<button class="rln${ab?' aberto':''}" data-act="repoabre" data-id="${m.id}" aria-expanded="${ab}"><span class="rdot ${u}" aria-hidden="true"></span><span class="rnm">${esc(m.nome)}${u!=='baixo'||repoPend(m.id)?`<small class="${u}">${u==='acabou'?'estoque zerado':u==='quase'?'quase acabando':''}${repoPend(m.id)?`${u!=='baixo'?' · ':''}<span class="sol">reposição solicitada</span>`:''}</small>`:''}</span><span class="rq"><small>comprar</small>${un(comprar(m))}</span></button>${ab?`<div class="rdet"><div class="rbar"><i class="${u}" style="width:${w.toFixed(0)}%"></i>${mk?`<em style="left:${mk.toFixed(0)}%"></em>`:''}</div><p><span>Tem <b>${un(Math.max(0,m.saldo))}</b></span><span>Mínimo <b>${un(m.min)}</b></span>${m.max!=null?`<span>Máximo <b>${un(m.max)}</b></span>`:''}</p>${podeRepor()?`<div class="rdac">${botaoRepor(m)}</div>`:''}</div>`:''}`}).join('')}</div>`;
 }
 function textoRepo(){const ms=repoLista();return `Lista de reposição · ${dataBR(HOJE)}\n`+ms.map(m=>`- ${m.nome}${m.codigo!=null?' ('+m.codigo+')':''}: comprar ${un(comprar(m))} (tem ${un(Math.max(0,m.saldo))})`).join('\n')+`\nTotal: ${un(ms.reduce((s,m)=>s+comprar(m),0))} unidades`}
 const linhasRepo=()=>[['Material','Código','Tem','Mínimo','Máximo','Comprar']].concat(repoLista().map(m=>[m.nome,m.codigo!=null?String(m.codigo):'',String(Math.max(0,m.saldo)),m.min!=null?String(m.min):'',m.max!=null?String(m.max):'',String(comprar(m))]));
 
-function movsFiltrados(){const per=UI.mper||'todos',tp=UI.mtp||'todos';let ev=M.movs.slice().reverse();if(per!=='todos')ev=ev.filter(x=>x.date.slice(0,7)===per);if(tp!=='todos')ev=ev.filter(x=>x.tipo===tp);return ev}
+/* abre no mês atual (se ele tiver algo); senão, todos os meses */
+const mesPadrao=l=>l.some(x=>x.date.slice(0,7)===HOJE.slice(0,7))?HOJE.slice(0,7):'todos';
+function movsFiltrados(){const per=UI.mper||mesPadrao(M.movs),tp=UI.mtp||'todos';let ev=M.movs.slice().reverse();if(per!=='todos')ev=ev.filter(x=>x.date.slice(0,7)===per);if(tp!=='todos')ev=ev.filter(x=>x.tipo===tp);return ev}
 function linhasMovs(){return [['Data','Dia','Tipo','Material','Código','Pessoa','Setor','Quantidade','Observação']].concat(movsFiltrados().map(x=>{const m=matDe(x.mat),p=x.pes?pesDe(x.pes):null;return [dataBR(x.date),DIAS[wd(x.date)],TIPOMOV[x.tipo],m.nome,m.codigo!=null?String(m.codigo):'',p?p.nome:'',p?p.setor:'',String(x.tipo==='saida'?-x.q:x.q),x.obs]}))}
 function relMovsBase(){
   const ev=movsFiltrados(),ms=Array.from(new Set(M.movs.map(x=>x.date.slice(0,7)))).sort().reverse();
-  const opt=(v,t,cur)=>`<option value="${v}" ${cur===v?'selected':''}>${t}</option>`,per=UI.mper||'todos',tp=UI.mtp||'todos';
-  let h=`<div class="gbar"><label>Período <select id="mv-per">${opt('todos','Todos os meses',per)}${ms.map(m=>opt(m,nomeMes(m),per)).join('')}</select></label><label>Tipo <select id="mv-tp">${opt('todos','Todos',tp)}${opt('saida','Saídas',tp)}${opt('entrada','Entradas',tp)}${opt('ajuste','Correções',tp)}</select></label><span class="sp"></span><button class="btn ghost" data-act="copiamovs">Copiar para planilha</button><button class="btn" data-act="csvmovs">Baixar planilha</button></div>
+  const opt=(v,t,cur)=>`<option value="${v}" ${cur===v?'selected':''}>${t}</option>`,per=UI.mper||mesPadrao(M.movs),tp=UI.mtp||'todos';
+  let h=`<div class="gbar"><label>Período <select id="mv-per">${opt('todos','Todos os meses',per)}${ms.map(m=>opt(m,nomeMes(m),per)).join('')}</select></label><label>Tipo <select id="mv-tp">${opt('todos','Todos',tp)}${opt('saida','Saídas',tp)}${opt('entrada','Entradas',tp)}${opt('ajuste','Correções',tp)}</select></label><span class="sp"></span><div class="gacoes"><button class="btn ghost" data-act="copiamovs">Copiar<span class="so-pc">&nbsp;para planilha</span></button><button class="btn" data-act="csvmovs">Baixar planilha</button></div></div>
   <textarea class="copyfb" id="copyfb" aria-label="Planilha para copiar" ${UI.copyfb?'':'hidden'} readonly></textarea>`;
   if(!ev.length)return h+'<p class="sub">Nenhum movimento neste filtro.</p>';
   const vis=ev.slice(0,500);
@@ -1260,7 +1301,7 @@ function relMovsBase(){
 /* ---------- histórico de pedidos (com excluir) ---------- */
 const STP={pendente:'Aguardando entrega',entregue:'Entregue',cancelado:'Cancelado'};
 function relPedsBase(){
-  const per=UI.pper||'todos',st=UI.pst||'todos',ms=Array.from(new Set(M.todos.map(x=>x.date.slice(0,7)))).sort().reverse();
+  const per=UI.pper||mesPadrao(M.todos),st=UI.pst||'todos',ms=Array.from(new Set(M.todos.map(x=>x.date.slice(0,7)))).sort().reverse();
   let ev=M.todos.slice().reverse();if(per!=='todos')ev=ev.filter(x=>x.date.slice(0,7)===per);if(st!=='todos')ev=ev.filter(x=>x.status===st);
   const opt=(v,t,cur)=>`<option value="${v}" ${cur===v?'selected':''}>${t}</option>`,ex=pode('mat.excluir','editar');
   let h=`<div class="gbar"><label>Período <select id="pd-per">${opt('todos','Todos os meses',per)}${ms.map(m=>opt(m,nomeMes(m),per)).join('')}</select></label><label>Situação <select id="pd-st">${opt('todos','Todas',st)}${opt('pendente','Aguardando entrega',st)}${opt('entregue','Entregues',st)}${opt('cancelado','Cancelados',st)}</select></label></div>`;
@@ -1494,7 +1535,6 @@ function cliqueMat(a,b){
     case 'parcresto':if(UI.parc){UI.parc.resto=b.dataset.k;render()}return true;
     case 'parcq':{const P=UI.parc,g=P&&grupos().find(x=>x.id===P.g),it=g&&g.itens.find(x=>x.id===id);if(!it)return true;const mx=Math.min(it.q,Math.max(0,matDe(it.mat).saldo));P.q[id]=Math.min(mx,Math.max(0,(P.q[id]||0)+Number(b.dataset.n)));parcAtualiza(g,id);return true}
     case 'parcok':entregarParcial();return true;
-    case 'entregarok':entregar(b.dataset.g,true);return true;
     case 'cancelped':cancelarPed(b.dataset.g);return true;
     case 'mentrada':UI.ent={mat:id,q:'',date:HOJE,obs:''};UI.entVolta=UI.view==='m-material'?'m-material':'m-painel';go('m-entrada');{const q=document.getElementById('e-q');if(q)q.focus()}return true;
     case 'salvaent':salvaEnt();return true;
@@ -1510,14 +1550,14 @@ function cliqueMat(a,b){
     case 'mmes':{const ms=mesesMat(),i=ms.indexOf(UI.mmes)+Number(b.dataset.n);if(ms[i]){UI.mmes=ms[i];UI.mpes=null;render()}return true}
     case 'muso':UI.muso=b.dataset.k;render();return true;
     case 'mpes':UI.mpes=UI.mpes===id?null:id;render();return true;
-    case 'reposol':UI.repf={id,q:'',obs:''};render();setTimeout(()=>{const i=document.getElementById(innerWidth>860?'r-q':'r-tit');if(i)i.focus({preventScroll:true})},0);return true;
+    case 'reposol':{const t=document.getElementById('toast');if(t&&!t.hidden){t.hidden=true;clearTimeout(tt)}}UI.repf={id,q:'',obs:''};abreCamada();render();setTimeout(()=>{const i=document.getElementById(innerWidth>860?'r-q':'r-tit');if(i)i.focus({preventScroll:true})},0);return true;
     case 'repfecha':fechaRepo();return true;
     case 'repenvia':enviarRepo();return true;
     case 'repatende':resolverRepo(id,'atendida');return true;
     case 'repdispensa':resolverRepo(id,'dispensada');return true;
     case 'repcancela':resolverRepo(id,'cancelada');return true;
     case 'repoabre':UI.repoab=UI.repoab===id?null:id;render();return true;
-    case 'repomais':UI.repomais=!UI.repomais;render();return true;
+    case 'repomais':UI.repomais=!UI.repomais;if(UI.repomais)abreCamada();else fechaCamada();render();return true;
     case 'copiarepo':copiar(textoRepo(),'Lista copiada. É só colar no WhatsApp ou no e-mail.');return true;
     case 'csvrepo':baixarArq('eLogistica - lista de reposicao.csv',csvDe(linhasRepo()));return true;
     case 'copiamovs':copiar(tsvDe(linhasMovs()),'Planilha copiada. Cole numa planilha do Excel ou do Google.');return true;
@@ -1536,6 +1576,7 @@ function cliqueMat(a,b){
   return false;
 }
 function inputMat(t){
+  if(t.id==='cad-busca'){UI.cadBusca=t.value;filtraCad();return}
   if(UI.parc&&t.classList.contains('parcin')){const g=grupos().find(x=>x.id===UI.parc.g),it=g&&g.itens.find(x=>x.id===t.dataset.id);if(!it)return;
     const d=t.value.replace(/\D/g,''),mx=Math.min(it.q,Math.max(0,matDe(it.mat).saldo));let v=d?int(d):0;if(v>mx){v=mx;t.value=String(mx)}else if(d!==t.value)t.value=d;UI.parc.q[it.id]=v;parcAtualiza(g,it.id);return}
   if(UI.cad&&/^c[pm]-/.test(t.id))(UI.cad.d=UI.cad.d||{})[t.id]=t.value;
@@ -1636,7 +1677,7 @@ function vSemAcesso(){return `<div class="carregando"><div class="logo"><span>e<
 function vMPedir(){
   if(!pedeAlgo())return `<div class="aviso"><p class="h2">Seu login ainda não está ligado a uma pessoa</p><p>Para pedir material, o responsável precisa ligar o seu login a você em Usuários e acessos.</p></div>`;
   if(!UI.ped)UI.ped=novoPed();const todos=pedeTodos();if(!todos)UI.ped.pes=PERF.pessoa_id;const P=UI.ped,ps=M.pessoas.filter(p=>p.ativo);
-  return `<div class="stack"><p class="lbl">${todos?'Pedido em nome de qualquer pessoa':esc(pesDe(PERF.pessoa_id).nome)}</p><h1 class="h1">Pedir material</h1></div>
+  return `<div class="stack"><p class="lbl">${todos?'Pedido em nome de qualquer pessoa':'Pedido de '+esc(pesDe(PERF.pessoa_id).nome)}</p><h1 class="h1">Pedir material</h1></div>
   <div class="card">
     ${todos?`<div class="sec"><p class="qpergunta" id="q-quem">Para quem é?</p><div class="pchips" role="group" aria-labelledby="q-quem">${ps.map(p=>`<button class="pchip" data-act="pedpes" data-id="${p.id}" aria-pressed="${P.pes===p.id}">${esc(p.nome)}${p.setor?`<small>${esc(p.setor)}</small>`:''}</button>`).join('')}</div></div>`:''}
     <div class="sec"><p class="qpergunta">O que você precisa?</p><input id="p-busca" class="busca" type="search" placeholder="Buscar material ou código" value="${esc(P.busca)}" aria-label="Buscar material" autocomplete="off"><div class="mlist" id="p-lista">${listaPed()}</div>${vBarPed()}</div>
@@ -1703,7 +1744,7 @@ function formUsuario(){
   <label>E-mail (é o login)<input type="email" id="af-email" value="${esc(F.email)}" autocomplete="off" inputmode="email"></label>
   <label class="full">${novo?'Senha (mínimo 8 caracteres)':'Nova senha'}<span class="senha"><input type="password" id="af-senha" value="${esc(F.senha)}" autocomplete="new-password" placeholder="${novo?'':'Deixe em branco para manter a atual'}"><button type="button" class="link" data-act="vsenha">Mostrar</button></span></label></div>
   <div class="sec"><p class="qpergunta" id="af-gl">Grupo de acesso</p><div class="grlist" role="group" aria-labelledby="af-gl">${gs.map(g=>`<button type="button" class="gropt" data-act="afgrupo" data-id="${g.id}" aria-pressed="${F.grupo===g.id}"><span class="pnome">${esc(g.nome)}</span><span class="gres">${resumoPerm(g)}</span></button>`).join('')}</div></div>
-  <div class="mform"><label class="full">Quem é na lista de materiais<select id="af-pessoa"><option value="">Ninguém (não pede material)</option>${AC.todosOk?`<option value="*" ${F.pessoa==='*'?'selected':''}>Qualquer pessoa (escolhe para quem é a cada pedido)</option>`:''}${M.pessoas.filter(p=>p.ativo||p.id===F.pessoa).map(p=>`<option value="${p.id}" ${F.pessoa===p.id?'selected':''} ${ocupadas.has(p.id)?'disabled':''}>${esc(p.nome)}${p.setor?' · '+esc(p.setor):''}${ocupadas.has(p.id)?' (já tem login)':''}</option>`).join('')}</select></label></div>
+  <div class="mform"><label class="full">Pedidos saem no nome de<select id="af-pessoa"><option value="">Ninguém (não pede material)</option>${AC.todosOk?`<option value="*" ${F.pessoa==='*'?'selected':''}>Qualquer pessoa (escolhe para quem é a cada pedido)</option>`:''}${M.pessoas.filter(p=>p.ativo||p.id===F.pessoa).map(p=>`<option value="${p.id}" ${F.pessoa===p.id?'selected':''} ${ocupadas.has(p.id)?'disabled':''}>${esc(p.nome)}${p.setor?' · '+esc(p.setor):''}${ocupadas.has(p.id)?' (já tem login)':''}</option>`).join('')}</select></label></div>
   <p class="note" id="af-dica">${dicaPessoa()}</p>
   ${novo?'':`<label class="chk"><input type="checkbox" id="af-bloq" ${F.ativo?'':'checked'}> Bloquear acesso (a pessoa não consegue entrar)</label>`}
   <p class="err" id="ferr" hidden></p>
@@ -1790,7 +1831,7 @@ function cliqueAcesso(a,b){
     case 'gperm':{const G=UI.grf,k=b.dataset.k,v=b.dataset.v;if(v)G.perm[k]=v;else delete G.perm[k];b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const r=document.getElementById('gf-res');if(r)r.innerHTML=resumoPerm({perm:G.perm});return true}
     case 'grsalva':salvaGrupo();return true;
     case 'grdel':excluiGrupo(id);return true;
-    case 'menu':UI.menu=!UI.menu;render();return true;
+    case 'menu':UI.menu=!UI.menu;if(UI.menu)abreCamada();else fechaCamada();render();return true;
   }
   return false;
 }
@@ -1819,7 +1860,7 @@ function vMPainel(){
   const tabBaixo=bx.length?`<div class="tb tb3"><div class="tr th"><span>Material</span><span>Tem</span><span>Mínimo</span></div>${bx.slice(0,6).map(m=>`<div class="tr"><span class="tn" title="${esc(m.nome)}">${esc(m.nome)}</span><span class="n alerta-n">${un(Math.max(0,m.saldo))}</span><span class="n">${un(m.min)}</span></div>`).join('')}</div>`:'<p class="sub">Tudo acima do mínimo.</p>';
   const tabSaidas=ult.length?`<div class="tb tb2"><div class="tr th"><span>Material</span><span>Saiu</span></div>${ult.map(x=>`<div class="tr"><span class="tn">${esc(matDe(x.mat).nome)}<small>${esc(pesDe(x.pes).nome)} · ${dl(x.date)}</small></span><span class="n">${un(x.q)}</span></div>`).join('')}</div>`:'<p class="sub">Nenhuma saída lançada ainda.</p>';
   h+=`<div class="duas">
-    <section class="bloco"><div class="bhead"><h2 class="h2">Abaixo do mínimo · ${bx.length}</h2>${bx.length?'<button class="link" data-act="mrtab" data-k="repo">Lista de reposição</button>':''}</div>${tabBaixo}${bx.length>6?`<div class="bpe"><button class="link" data-act="mfiltro" data-k="baixo">Ver os ${bx.length}</button></div>`:''}</section>
+    <section class="bloco"><div class="bhead"><h2 class="h2">Abaixo do mínimo · ${bx.length}</h2>${bx.length?'<button class="link" data-act="mrtab" data-k="repo">Lista de reposição</button>':''}</div><div class="so-pc">${tabBaixo}${bx.length>6?`<div class="bpe"><button class="link" data-act="mfiltro" data-k="baixo">Ver os ${bx.length}</button></div>`:''}</div>${bx.length?`<p class="so-cel bcel"><button class="link" data-act="mfiltro" data-k="baixo">Ver os ${bx.length} no estoque ›</button></p>`:'<p class="so-cel sub">Nenhum material abaixo do mínimo.</p>'}</section>
     <section class="bloco"><div class="bhead"><h2 class="h2">Últimas saídas</h2>${ult.length?'<button class="link" data-act="mrtab" data-k="movs">Ver todas</button>':''}</div>${tabSaidas}</section>
   </div>`;
   return h;
@@ -1831,7 +1872,7 @@ function vRepDialog(){const F=UI.repf,m=matDe(F.id);
   <p class="err" id="r-err" role="alert"${F.err?'':' hidden'}>${esc(F.err||'')}</p>
   <label class="rdl" for="r-obs">Observação <small>(opcional)</small></label><textarea id="r-obs" rows="2" maxlength="300" placeholder="ex.: vamos usar no evento do dia 20">${esc(F.obs||'')}</textarea>
   <button class="btn" data-act="repenvia">Enviar ao administrador</button><button class="link" data-act="repfecha">Cancelar</button></div>`}
-function fechaRepo(){const id=UI.repf&&UI.repf.id;UI.repf=null;render();
+function fechaRepo(){const id=UI.repf&&UI.repf.id;UI.repf=null;fechaCamada();render();
   const b=id&&(document.querySelector(`[data-act="reposol"][data-id="${id}"]`)||document.querySelector(`.mrow[data-row="${id}"] .zsel`));if(b){if(!b.hasAttribute('tabindex')&&b.tagName!=='BUTTON')b.tabIndex=-1;b.focus({preventScroll:true})}}
 async function enviarRepo(){const F=UI.repf;if(!F)return;
   const qt=(document.getElementById('r-q')||{}).value||'',obs=((document.getElementById('r-obs')||{}).value||'').trim(),e=document.getElementById('r-err');
@@ -1843,7 +1884,7 @@ async function enviarRepo(){const F=UI.repf;if(!F)return;
       if(x.error&&semTabela(x.error)){const er=new Error('Falta rodar no Supabase a consulta 24 (solicitações de reposição).');er.usuario=true;throw er}
       r=chk(x)},
     async()=>{if(r&&r.id)chk(await sb.from('mat_reposicoes').update({status:'cancelada'}).eq('id',r.id))},MLOAD);
-  if(ok){UI.repf=null;render();toast(`Solicitação de ${nome} enviada ao administrador.`,true)}
+  if(ok){UI.repf=null;fechaCamada();render();toast(`Solicitação de ${nome} enviada ao administrador.`,true)}
 }
 async function resolverRepo(id,st){const a=M.repos&&M.repos.find(x=>x.id===id);if(!a)return;
   const ok=await exec(async()=>{const f=chk(await sb.from('mat_reposicoes').update({status:st,resolvido_em:new Date().toISOString(),resolvido_por:UI.meuId||null}).eq('id',id).eq('status','pendente').select('id'));
@@ -1954,19 +1995,24 @@ function relUsoV2(){
   return relUsoBase().replace('<div class="sheetwrap">','<div class="sheetwrap so-pc">')+cel;
 }
 /* ---------- Cadastros: pessoas em grade, materiais em tabela ---------- */
+/* busca de Cadastros: esconde o que não bate, sem redesenhar a tela (o teclado não fecha) */
+function filtraCad(){const b=semAc(UI.cadBusca||'').trim();let n=0;
+  document.querySelectorAll('.pgrid .ptile[data-q], .tbmat .tr[data-q]').forEach(e=>{const ok=!b||e.dataset.q.indexOf(b)>=0;e.hidden=!ok;if(ok)n++});
+  const z=document.getElementById('cad-nada');if(z)z.hidden=!(b&&!n)}
 function vMCad(){
   const C=UI.cad||{},fora=(a,b)=>(b.ativo-a.ativo)||porNome(a,b);
   const ps=M.pessoas.slice().sort(fora),ms=M.mats.slice().sort(fora);
   const editP=C.k==='pes'?(C.id==='novo'?null:M.pessoas.find(p=>p.id===C.id)):undefined,editM=C.k==='mat'?(C.id==='novo'?null:M.mats.find(m=>m.id===C.id)):undefined;
   const lim=v=>v!=null?un(v):'—';
   return `<div class="hrow"><h1 class="h1">Cadastros</h1></div>
+  <input id="cad-busca" class="busca cadbusca" type="search" placeholder="Buscar pessoa ou material" aria-label="Buscar pessoa ou material" autocomplete="off" value="${esc(UI.cadBusca||'')}"><p class="semnada" id="cad-nada" hidden>Nada com esse nome.</p>
   <section class="bloco"><div class="bhead"><h2 class="h2">Pessoas · ${M.pessoas.filter(p=>p.ativo).length}</h2>${C.k==='pes'?'':'<button class="btn ghost" data-act="cadpes" data-id="novo">Adicionar pessoa</button>'}</div>
     ${editP!==undefined?formPes(editP):''}
-    <div class="pgrid">${ps.filter(p=>!(C.k==='pes'&&C.id===p.id)).map(p=>`<div class="ptile${p.ativo?'':' off'}"><span class="cn"><b>${esc(p.nome)}</b><small>${esc(p.setor||'sem setor')}${p.ativo?'':' · arquivada'}</small></span><button class="link" data-act="cadpes" data-id="${p.id}">Editar</button></div>`).join('')}</div></section>
+    <div class="pgrid">${ps.filter(p=>!(C.k==='pes'&&C.id===p.id)).map(p=>`<div class="ptile${p.ativo?'':' off'}" data-q="${esc(semAc(p.nome+' '+(p.setor||'')))}"><span class="cn"><b>${esc(p.nome)}</b><small>${esc(p.setor||'sem setor')}${p.ativo?'':' · arquivada'}</small></span><button class="link" data-act="cadpes" data-id="${p.id}">Editar</button></div>`).join('')}</div></section>
   <section class="bloco"><div class="bhead"><h2 class="h2">Materiais · ${M.mats.filter(m=>m.ativo).length}</h2>${C.k==='mat'?'':'<button class="btn ghost" data-act="cadmat" data-id="novo">Novo material</button>'}</div>
     ${editM!==undefined?formMat(editM):''}
     <div class="tb tbmat"><div class="tr th"><span>Material</span><span class="x">Código</span><span class="x">Tipo</span><span class="n x">Mínimo</span><span class="n x">Máximo</span><span></span></div>
-    ${ms.filter(m=>!(C.k==='mat'&&C.id===m.id)).map(m=>`<div class="tr${m.ativo?'':' off'}"><span class="tn">${esc(m.nome)}<small class="so-cel">${m.codigo!=null?'código '+m.codigo+' · ':''}${TIPOM[m.tipo]} · mínimo ${lim(m.min)} · máximo ${lim(m.max)}</small>${m.ativo?'':'<small>arquivado</small>'}</span><span class="x">${m.codigo!=null?m.codigo:'—'}</span><span class="x">${TIPOM[m.tipo]}</span><span class="n x">${lim(m.min)}</span><span class="n x">${lim(m.max)}</span><span class="ac"><button class="link" data-act="cadmat" data-id="${m.id}">Editar</button></span></div>`).join('')}</div></section>`;
+    ${ms.filter(m=>!(C.k==='mat'&&C.id===m.id)).map(m=>`<div class="tr${m.ativo?'':' off'}" data-q="${esc(semAc(m.nome+' '+(m.codigo==null?'':m.codigo)))}"><span class="tn">${esc(m.nome)}<small class="so-cel">${m.codigo!=null?'código '+m.codigo+' · ':''}${TIPOM[m.tipo]} · ${m.min!=null?'mínimo '+un(m.min):'sem mínimo'}${m.max!=null?' · máximo '+un(m.max):''}</small>${m.ativo?'':'<small>arquivado</small>'}</span><span class="x">${m.codigo!=null?m.codigo:'—'}</span><span class="x">${TIPOM[m.tipo]}</span><span class="n x">${lim(m.min)}</span><span class="n x">${lim(m.max)}</span><span class="ac"><button class="link" data-act="cadmat" data-id="${m.id}">Editar</button></span></div>`).join('')}</div></section>`;
 }
 /* ---------- Usuários e acessos: pessoas em colunas ---------- */
 const nivelCurto=(it,v)=>v==='editar'?(it.k==='mat.pedir'?'Pede':it.k==='mat.excluir'?'Exclui':it.k==='mat.repor'?'Solicita':'Altera'):v==='ver'?'Vê':'Não acessa';
@@ -2001,7 +2047,10 @@ const VIEWS=['entrar','m-painel','m-inicio','m-anotar','m-entrada','m-estoque','
 function go(v){
   if(!logado&&v!=='entrar')v='entrar';
   if(v!=='entrar'&&(VIEWS.indexOf(v)<0||!permitido(v)))v=inicial();
-  UI.menu=false;UI.repf=null;UI.parc=null;
+  const de=UI.view;
+  UI.menu=false;UI.repf=null;UI.parc=null;UI.repomais=false;
+  /* o aviso de uma tela não segue para a próxima */
+  if(v!==de){const t=document.getElementById('toast');if(t&&!t.hidden){t.hidden=true;clearTimeout(tt)}}
   if(v!=='s-acessos'){UI.acf=null;UI.grf=null}
   if(v==='s-acessos'&&logado&&PERF!==undefined){AC.pronto=false;carregarAcessos().then(()=>{if(UI.view==='s-acessos')render()}).catch(e=>{falha(e);if(UI.view==='s-acessos'){AC.pronto=true;render()}})}
   if(v==='m-material'&&!UI.mat)v='m-estoque';
@@ -2010,7 +2059,8 @@ function go(v){
   if(v!=='m-cad')UI.cad=null;
   if((v==='m-anotar'||v==='m-pedir')&&UI.ped&&!Object.keys(UI.ped.q).length)UI.ped.date=HOJE;
   UI.view=v;UI.copyfb=false;
-  try{if(location.hash!=='#'+v)history.replaceState(null,'','#'+v)}catch(e){}
+  /* cada troca de tela vira um passo no histórico: o Voltar do celular volta de tela em vez de sair do site */
+  try{if(location.hash!=='#'+v){if(de&&de!=='entrar'&&v!=='entrar'&&!(history.state&&history.state.camada))history.pushState(null,'','#'+v);else history.replaceState(null,'','#'+v)}}catch(e){}
   render();
   const m=document.getElementById('main');if(m){window.scrollTo(0,0);m.focus({preventScroll:true})}
 }
@@ -2029,7 +2079,7 @@ function falha(e){
   console.error(e);
   if(e&&e.usuario){toast(e.message);return}
   if(e&&/row-level security/i.test(e.message||'')){toast('Seu acesso não permite fazer isso.');return}
-  if(isAuthErr(e)){logado=false;toast('Sua sessão expirou. Entre de novo.');go('entrar');return}
+  if(isAuthErr(e)){logado=false;go('entrar');toast('Sua sessão expirou. Entre de novo.');return}
   if(e&&e.code==='PGRST202'&&/mat_corrigir/.test(e.message||'')){toast('Falta rodar no Supabase a consulta 17 (correção de estoque).');return}
   if(e&&e.code==='PGRST202'){toast('Falta rodar no Supabase a consulta 09 (entrega de pedidos).');return}
   if(semTabela(e)){toast('Falta rodar no Supabase as consultas 07 a 11 (materiais).');return}
@@ -2098,7 +2148,7 @@ document.addEventListener('submit',async ev=>{
 });
 document.addEventListener('keydown',ev=>{
   if(ev.key==='Escape'&&UI.repf){ev.preventDefault();fechaRepo();return}
-  if(ev.key==='Escape'&&UI.menu){ev.preventDefault();UI.menu=false;render();const b=document.querySelector('[data-act="menu"]');if(b)b.focus();return}
+  if(ev.key==='Escape'&&UI.menu){ev.preventDefault();UI.menu=false;fechaCamada();render();const b=document.querySelector('[data-act="menu"]');if(b)b.focus();return}
   if(ev.key==='Tab'&&UI.repf){const d=document.querySelector('.bdlg');if(d){const f=[...d.querySelectorAll('button,input,textarea')].filter(x=>!x.disabled&&x.offsetParent);
     if(f.length){const a=f[0],z=f[f.length-1];if(!d.contains(document.activeElement)){ev.preventDefault();a.focus()}else if(ev.shiftKey&&(document.activeElement===a||document.activeElement.id==='r-tit')){ev.preventDefault();z.focus()}else if(!ev.shiftKey&&document.activeElement===z){ev.preventDefault();a.focus()}}}}
 });
@@ -2107,6 +2157,12 @@ document.addEventListener('keydown',ev=>{
   ev.preventDefault();const a=Array.from(document.querySelectorAll('.invin')),i=a.indexOf(t);if(a[i+1]){a[i+1].focus();a[i+1].select()}else t.blur();
 });
 setInterval(()=>{const h=iso(new Date());if(h!==HOJE){HOJE=h;if(logado&&!ocupado&&['m-anotar','m-pedir','m-entrada','m-inv','m-cad','s-acessos'].indexOf(UI.view)<0)render()}},60000);
+/* janelas e menu: abrir marca um passo no histórico; o Voltar do celular fecha em vez de sair da tela */
+function abreCamada(){try{if(!(history.state&&history.state.camada))history.pushState({camada:1},'',location.hash)}catch(e){}}
+function fechaCamada(){try{if(history.state&&history.state.camada)history.back()}catch(e){}}
+const temCamada=()=>!!(UI.repf||UI.menu||UI.repomais);
+window.addEventListener('popstate',()=>{if(temCamada()){const id=UI.repf&&UI.repf.id;UI.repf=null;UI.menu=false;UI.repomais=false;render();
+  const b=id&&document.querySelector(`[data-act="reposol"][data-id="${id}"]`);if(b)b.focus({preventScroll:true})}});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.indexOf(h)>=0&&h!==UI.view)go(h)});
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState!=='visible')return;HOJE=iso(new Date());
