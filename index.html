@@ -920,6 +920,19 @@ html body .sit.acabou i{background:var(--out-tint);background:color-mix(in srgb,
 @media (prefers-reduced-motion:reduce){.esteira *,.carregando .msg i::after,.palco *,.btn.envio .ok svg{animation:none!important}.esteira .cx{opacity:0}.esteira .cx:nth-of-type(2){opacity:1;transform:translateX(105px)}.btn.envio.anda{height:52px}.btn.envio.anda .cena{opacity:0}.btn.envio.anda .txt{opacity:1;transform:none}.btn.envio .ok svg{stroke-dashoffset:0}}
 .note.hist .link{padding:0 2px}
 /* fotos dos materiais: miniatura nas listas, grade no Estoque, foto ampliada e campo no cadastro */
+.tnf{display:flex;align-items:center;gap:12px;min-width:0}.tnf .mfoto{grid-area:auto;flex:none}.tnf .tn{flex:1}
+.mfhead{display:flex;align-items:center;gap:18px;min-width:0;margin-bottom:8px}
+.pitens li.cf{align-items:center}
+@media (max-width:860px){.pitens li.cf .pt{padding-left:42px}}.mfhead>.stack{min-width:0}
+.mfotog{flex:none;width:120px;height:120px;border-radius:16px;overflow:hidden;border:0;padding:0;background:var(--line2);display:grid;place-items:center;color:var(--muted);cursor:zoom-in}
+.mfotog img{width:100%;height:100%;object-fit:cover;display:block}
+.mfotog.vazio{cursor:pointer;border:1.5px dashed var(--line);background:none;align-content:center;gap:4px;font:inherit;color:var(--muted)}.mfotog.vazio small{font-size:12px;font-weight:600}.mfotog.vazio:hover{color:var(--ink);border-color:var(--muted)}
+.mfotog.sm{width:88px;height:88px;border-radius:14px}
+.elfoto{display:flex;align-items:center;gap:14px;margin-bottom:6px}.elfoto .lbl{margin:0}
+.inm.comf,.pn.comf{display:flex;align-items:center;gap:10px;min-width:0}.inm.comf>span,.pn.comf>span{min-width:0}
+.mfoto.p36{width:36px;height:36px;border-radius:8px;grid-area:auto;flex:none}.mfoto.p32{width:32px;height:32px;border-radius:8px;grid-area:auto;flex:none}
+.mfoto.p36 .ico,.mfoto.p32 .ico{width:16px;height:16px}
+@media (max-width:860px){.mfotog{width:88px;height:88px;border-radius:14px}.mfhead{gap:14px}}
 .mfoto{grid-area:f;width:48px;height:48px;border-radius:10px;overflow:hidden;border:0;padding:0;background:var(--line2);display:grid;place-items:center;color:var(--muted);align-self:center}
 .mfoto img{width:100%;height:100%;object-fit:cover;display:block}
 .mfoto .ico{width:22px;height:22px;opacity:.7}
@@ -928,13 +941,16 @@ button.mfoto{cursor:zoom-in}
 .mlist.comfoto .mrow.esgotado{grid-template-columns:48px minmax(0,1fr) auto}
 @media (max-width:860px){.mlist.comfoto .mrow{grid-template-columns:48px minmax(0,1fr) 144px;grid-template-areas:"f n n" "f t s"}.mlist.comfoto .mrow.esgotado{grid-template-columns:48px minmax(0,1fr) auto}}
 .fgrade{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
-.fcard{border:0;background:var(--paper);border-radius:14px;padding:8px;text-align:left;display:flex;flex-direction:column;gap:6px;box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink);min-width:0}
+.fcard{border:0;background:var(--paper);border-radius:14px;padding:8px;text-align:left;display:flex;flex-direction:column;gap:6px;grid-row:span 3;box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink);min-width:0}
 .fcard:hover{box-shadow:inset 0 0 0 1px var(--muted)}
 .fimg{aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--line2);display:grid;place-items:center;color:var(--muted)}
 .fimg img{width:100%;height:100%;object-fit:cover;display:block}
 .fimg .ico{width:32px;height:32px;opacity:.6}
 .fn{font-weight:600;font-size:15px;line-height:1.3;padding:0 2px;overflow-wrap:anywhere}
-.fq{padding:0 2px 2px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:14px}.fq b{font-family:var(--f-mono)}
+.fsal{color:var(--muted);font-size:13px}.fsal b{color:var(--ink)}
+.fq{padding:0 2px 2px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:14px;margin-top:auto}.fq b{font-family:var(--f-mono);font-size:16px}
+.fn{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+@supports (grid-template-rows:subgrid){.fcard{display:grid;grid-template-rows:subgrid;row-gap:6px;align-content:start}.fn{align-self:start}.fq{align-self:start;margin-top:0}}
 @media (max-width:860px){.fgrade{grid-template-columns:1fr 1fr;gap:10px}.fn{font-size:14px}}
 .fdlg{gap:10px}
 .fdtopo{display:flex;align-items:center;gap:8px}.fdtopo .bsh{flex:1;text-align:left;margin:0;font-size:18px}
@@ -1143,7 +1159,10 @@ async function carregarMat(){
 const matDe=id=>M.mats.find(m=>m.id===id)||{id,nome:'Material removido',codigo:null,tipo:'brinde',min:null,max:null,ativo:false,saldo:0,foto:null};
 /* só mostra o espaço da foto quando algum material ativo já tem foto */
 const temFotos=()=>M.mats.some(m=>m.ativo&&m.foto);
-function fotoMini(m,ctx){if(m.foto)return `<button class="mfoto" data-act="fotoamp" data-id="${m.id}" data-ctx="${ctx}" aria-label="Ver foto de ${esc(m.nome)}"><img src="${fotoUrl(m.foto,'m')}" alt="" width="48" height="48" loading="lazy" decoding="async"></button>`;return `<span class="mfoto" aria-hidden="true">${ic('foto')}</span>`}
+function fotoMini(m,ctx,cls){const c=cls?' '+cls:'';if(m.foto)return `<button class="mfoto${c}" data-act="fotoamp" data-id="${m.id}" data-ctx="${ctx}" aria-label="Ver foto de ${esc(m.nome)}"><img src="${fotoUrl(m.foto,'m')}" alt="" width="48" height="48" loading="lazy" decoding="async"></button>`;return `<span class="mfoto${c}" aria-hidden="true">${ic('foto')}</span>`}
+/* foto grande (ficha do material e "Chegou material"); sem foto, quem cadastra vê "Adicionar foto" */
+function fotoGrande(m,ctx,cls){const c=cls?' '+cls:'';if(m.foto)return `<button class="mfotog${c}" data-act="fotoamp" data-id="${m.id}" data-ctx="${ctx}" aria-label="Ampliar a foto de ${esc(m.nome)}"><img src="${fotoUrl(m.foto,'p')}" alt="" width="256" height="256" decoding="async"></button>`;
+  return ctx==='mat'&&pode('mat.cadastros','editar')?`<button class="mfotog vazio${c}" data-act="mcadmat" data-id="${m.id}">${ic('foto')}<small>Adicionar foto</small></button>`:''}
 const pesDe=id=>M.pessoas.find(p=>p.id===id)||{id,nome:'Sem nome',setor:'',ativo:false};
 function situ(m){if(m.saldo<=0)return 'acabou';if(m.min!=null&&m.saldo<m.min)return 'baixo';if(m.max!=null&&m.saldo>m.max)return 'acima';if(m.min==null&&m.max==null)return 'sem';return 'ok'}
 const baixo=m=>m.ativo&&m.min!=null&&m.saldo<m.min;
@@ -1183,9 +1202,9 @@ function vMat(){
 
 
 function vPCard(g){
-  const p=pesDe(g.pes),c=cobre(g),todos=!c.falta.length,ob=g.itens.find(i=>i.obs);
+  const p=pesDe(g.pes),c=cobre(g),todos=!c.falta.length,ob=g.itens.find(i=>i.obs),cf=temFotos();
   let h=`<article class="pcard"><div><p class="pnome">${esc(p.nome)}${p.setor?` <span>· ${esc(p.setor)}</span>`:''}</p><p class="ps">Pedido de ${dl(g.date)}${ob?' · '+esc(ob.obs):''}</p></div>`;
-  h+=`<ul class="pitens">${g.itens.map(it=>{const m=matDe(it.mat),f=c.falta.find(x=>x.it.id===it.id);return `<li><span class="pq">${un(it.q)}</span><span class="pn">${esc(m.nome)}</span><span class="pt${f?' falta':''}">${f?(f.tem>0?'Estoque: só '+un(f.tem):'Estoque zerado'):'Estoque: '+un(m.saldo)}</span></li>`}).join('')}</ul>`;
+  h+=`<ul class="pitens">${g.itens.map(it=>{const m=matDe(it.mat),f=c.falta.find(x=>x.it.id===it.id);return `<li${cf?' class="cf"':''}><span class="pq">${un(it.q)}</span><span class="pn${cf?' comf':''}">${cf?fotoMini(m,'pain','p32')+'<span>'+esc(m.nome)+'</span>':esc(m.nome)}</span><span class="pt${f?' falta':''}">${f?(f.tem>0?'Estoque: só '+un(f.tem):'Estoque zerado'):'Estoque: '+un(m.saldo)}</span></li>`}).join('')}</ul>`;
   /* tem algo para entregar agora? (estoque de pelo menos um item) */
   const temAlgo=g.itens.some(it=>matDe(it.mat).saldo>0);
   if(!todos)h+=`<p class="paviso">${c.falta.map(f=>`Faltam ${un(f.it.q-f.tem)} de ${esc(matDe(f.it.mat).nome)}`).join('. ')}.${temAlgo?' Entregue o que tem agora e escolha se o resto fica para depois ou é cancelado.':' Nada deste pedido tem estoque agora.'}</p>`;
@@ -1499,8 +1518,9 @@ function invDif(m){const v=invVal(m.id);if(isNaN(v))return{cls:'',txt:''};const 
 function invLinhas(){
   const b=semAc(UI.inv.busca).trim(),ms=M.mats.filter(m=>m.ativo&&(!b||semAc(m.nome).indexOf(b)>=0||String(m.codigo==null?'':m.codigo)===b));
   if(!ms.length)return '<p class="semnada">Nenhum material com esse nome.</p>';
+  const cf=temFotos();
   return '<div class="invhead"><span>Material</span><span class="x">No sistema</span><span>Contei</span><span>Diferença</span></div>'+ms.map(m=>{const f=invDif(m),t=UI.inv.q[m.id];
-    return `<div class="invrow${t!=null&&t!==''?' feito':''}" data-row="${m.id}"><span class="inm">${esc(m.nome)}</span><small class="ism">${m.codigo!=null?'<span class="cod">código '+m.codigo+' · </span>':''}no sistema: ${un(m.saldo)}</small><span class="en x">${un(m.saldo)}</span><input class="visor neutral invin" data-id="${m.id}" inputmode="numeric" enterkeyhint="next" value="${esc(t==null?'':t)}" placeholder="—" aria-label="Quantos ${esc(m.nome)} você contou"><span class="dif ${f.cls}">${f.txt}</span></div>`}).join('');
+    return `<div class="invrow${t!=null&&t!==''?' feito':''}" data-row="${m.id}"><span class="inm${cf?' comf':''}">${cf?fotoMini(m,'inv','p36')+'<span>'+esc(m.nome)+'</span>':esc(m.nome)}</span><small class="ism">${m.codigo!=null?'<span class="cod">código '+m.codigo+' · </span>':''}no sistema: ${un(m.saldo)}</small><span class="en x">${un(m.saldo)}</span><input class="visor neutral invin" data-id="${m.id}" inputmode="numeric" enterkeyhint="next" value="${esc(t==null?'':t)}" placeholder="—" aria-label="Quantos ${esc(m.nome)} você contou"><span class="dif ${f.cls}">${f.txt}</span></div>`}).join('');
 }
 function invResumo(){const at=M.mats.filter(m=>m.ativo),feitos=at.filter(m=>!isNaN(invVal(m.id))),dif=feitos.filter(m=>invVal(m.id)!==m.saldo);
   return `<b>${feitos.length} de ${at.length}</b> contados${feitos.length?` · ${dif.length?plural(dif.length,'com diferença','com diferença'):'tudo bateu até agora'}`:''}`}
@@ -1716,6 +1736,7 @@ function cliqueMat(a,b){
     case 'histtudo':UI.histTudo=true;b.disabled=true;b.textContent='Carregando…';carregarMat().then(render).catch(e=>{console.error(e);UI.histTudo=false;render();toast('Não consegui carregar o histórico. Verifique a internet e tente de novo.')});return true;
     case 'fotoamp':UI.fotoAmp={id,ctx:b.dataset.ctx||'est'};abreJanela(['#f-tit']);return true;
     case 'fotofecha':fechaJanela();return true;
+    case 'fotocad':fechaJanela(()=>{UI.cad={k:'mat',id,tipo:matDe(id).tipo};render();const f=document.querySelector('.mform');if(f)f.scrollIntoView({block:'center'});const n=document.getElementById('cm-nome');if(n)n.focus({preventScroll:true})});return true;
     case 'fotoficha':fechaJanela(()=>{UI.mat=id;UI.corr=false;UI.mmais=false;go('m-material')});return true;
     case 'fotoadd':{const m=matDe(id);if(UI.ped&&!acabou(m)){UI.ped.q[id]=Math.min(maxPed(m),(UI.ped.q[id]||0)+1)}const v=voltaDaJanela();fechaJanela(()=>{render();focaEm(v)});return true}
     case 'cmsemfoto':if(UI.cad){if(UI.cad.novaFoto)URL.revokeObjectURL(UI.cad.novaFoto.url);UI.cad.novaFoto=null;UI.cad.semFoto=true;render()}return true;
@@ -2097,7 +2118,8 @@ function vMPainel(){
 }
 function vFotoDialog(){const F=UI.fotoAmp,m=matDe(F.id),s=situ(m);let ac='';
   if(F.ctx==='ped'&&UI.ped){const q=UI.ped.q[m.id]||0;ac=acabou(m)?`<span class="zsel">${ic('semest')}Sem estoque</span>`:q>=maxPed(m)?`<p class="fdinfo">Já está no pedido tudo o que tem em estoque (${un(q)}).</p>`:`<button class="btn" data-act="fotoadd" data-id="${m.id}">${q?'Mais 1 no pedido (já tem '+un(q)+')':'Adicionar ao pedido'}</button>`}
-  else if(permitido('m-material'))ac=`<button class="btn" data-act="fotoficha" data-id="${m.id}">Ver ficha</button>`;
+  else if(F.ctx==='cad'&&pode('mat.cadastros','editar'))ac=`<button class="btn" data-act="fotocad" data-id="${m.id}">Editar cadastro</button>`;
+  else if((F.ctx==='est'||F.ctx==='pain')&&permitido('m-material'))ac=`<button class="btn" data-act="fotoficha" data-id="${m.id}">Ver ficha</button>`;
   return `<div class="bveu" data-act="fotofecha"></div><div class="bsheet bdlg fdlg" role="dialog" aria-modal="true" aria-labelledby="f-tit">
   <div class="fdtopo"><p class="bsh" id="f-tit" tabindex="-1">${esc(m.nome)}</p><button type="button" class="dlgx" data-act="fotofecha" aria-label="Fechar">${ic('fechar')}</button></div>
   ${m.foto?`<img class="famp" src="${fotoUrl(m.foto,'g')}" alt="Foto de ${esc(m.nome)}" decoding="async">`:''}
@@ -2170,7 +2192,7 @@ function linhasEst(){
   if(b)ms=ms.filter(m=>semAc(m.nome).indexOf(b)>=0||String(m.codigo==null?'':m.codigo)===b);
   if(!ms.length)return '<p class="semnada">Nenhum material aqui.</p>';
   if(emFotos())return ms.sort(porNome).map(m=>{const s=situ(m);
-    return `<button class="fcard" data-act="${m.foto?'fotoamp':'mmat'}" data-id="${m.id}" data-ctx="est"><span class="fimg">${m.foto?`<img src="${fotoUrl(m.foto,'p')}" alt="" width="256" height="256" loading="lazy" decoding="async">`:ic('foto')}</span><span class="fn">${esc(m.nome)}</span><span class="fq"><b class="${m.saldo<0?'alerta-n':''}">${un(m.saldo)}</b>${sitTag(s)}</span></button>`}).join('');
+    return `<button class="fcard" data-act="${m.foto?'fotoamp':'mmat'}" data-id="${m.id}" data-ctx="est" title="${esc(m.nome)}"><span class="fimg">${m.foto?`<img src="${fotoUrl(m.foto,'p')}" alt="" width="256" height="256" loading="lazy" decoding="async">`:ic('foto')}</span><span class="fn">${esc(m.nome)}</span><span class="fq"><span class="fsal"><b class="${m.saldo<0?'alerta-n':''}">${un(m.saldo)}</b> ${Math.abs(m.saldo)===1?'unidade':'unidades'}</span>${sitTag(s)}</span></button>`}).join('');
   return '<div class="ehead"><span>Material</span><span class="x">Código</span><span class="x">Tipo</span><span>Tem</span><span class="x">Mínimo</span><span class="x">Máximo</span><span>Situação</span></div>'+ms.sort(porNome).map(m=>{const s=situ(m);
     return `<button class="erow" data-act="mmat" data-id="${m.id}" title="${esc(m.nome)}"><span class="em"><span>${esc(m.nome)}</span></span><span class="en x">${m.codigo!=null?m.codigo:'—'}</span><span class="et x">${TIPOM[m.tipo]}</span><span class="en${m.saldo<0?' neg':''}">${un(m.saldo)}</span><span class="en x">${m.min!=null?un(m.min):'—'}</span><span class="en x">${m.max!=null?un(m.max):'—'}</span>${sitTag(s)}</button>`}).join('');
 }
@@ -2183,7 +2205,7 @@ function vMMaterial(){
   const dado=(t,v)=>`<div class="dado"><span>${t}</span><b>${v}</b></div>`;
   let h=`<div><button class="link" data-act="go" data-v="m-estoque">‹ Voltar para o estoque</button></div>
   <section class="bloco"><div class="duas dentro">
-    <div class="stack"><p class="lbl">${TIPOM[m.tipo]}${m.codigo!=null?' · código '+m.codigo:''}${m.ativo?'':' · arquivado'}</p><h1 class="h1">${esc(m.nome)}</h1>
+    <div class="stack"><div class="mfhead">${fotoGrande(m,'mat')}<div class="stack"><p class="lbl">${TIPOM[m.tipo]}${m.codigo!=null?' · código '+m.codigo:''}${m.ativo?'':' · arquivado'}</p><h1 class="h1">${esc(m.nome)}</h1></div></div>
       <div class="bigwrap"><p class="big${s==='acabou'?' zero':''}">${un(m.saldo)}</p><p class="sub">${Math.abs(m.saldo)===1?'unidade':'unidades'} em estoque · ${sitTag(s)}</p></div></div>
     <div class="dados">${dado('Mínimo',m.min!=null?un(m.min):'sem')}${dado('Máximo',m.max!=null?un(m.max):'sem')}${cp?dado('Comprar para chegar ao '+(m.max!=null?'máximo':'mínimo'),un(cp)):''}${s30==null?'':dado('Saíram nos últimos 30 dias',un(s30))}
       <div class="row macoes"><button class="btn entrada" data-act="mentrada" data-id="${m.id}">Chegou material</button><button class="btn ghost" data-act="mcorr">Corrigir saldo</button><button class="link" data-act="mcadmat" data-id="${m.id}">Editar cadastro</button></div></div>
@@ -2195,7 +2217,7 @@ function vMMaterial(){
 function ladoEntrada(){
   const E=UI.ent;if(!E||!E.mat)return '<p class="lbl">Material escolhido</p><p class="sub">Escolha o material para ver quanto tem e as últimas entradas.</p>';
   const m=matDe(E.mat),s=situ(m),ent=M.movs.filter(x=>x.mat===m.id&&x.tipo==='entrada').slice(-4).reverse();
-  return `<p class="lbl">${esc(m.nome)}</p><div class="dados"><div class="dado"><span>Tem agora</span><b>${un(m.saldo)} ${sitTag(s)}</b></div>
+  return `<div class="elfoto">${fotoGrande(m,'ent','sm')}<p class="lbl">${esc(m.nome)}</p></div><div class="dados"><div class="dado"><span>Tem agora</span><b>${un(m.saldo)} ${sitTag(s)}</b></div>
     <div class="dado"><span>Mínimo · máximo</span><b>${m.min!=null?un(m.min):'sem'} · ${m.max!=null?un(m.max):'sem'}</b></div>
     ${m.max!=null&&m.saldo<m.max?`<div class="dado"><span>Para chegar ao máximo</span><b>${un(m.max-Math.max(0,m.saldo))}</b></div>`:''}</div>
     <p class="lbl">Últimas entradas</p>${ent.length?`<div class="tb tb2">${ent.map(x=>`<div class="tr"><span class="tn">${dl(x.date)}<small>${esc(x.obs||'sem observação')}</small></span><span class="n">+${un(x.q)}</span></div>`).join('')}</div>`:'<p class="sub">Nenhuma entrada registrada ainda.</p>'}`;
@@ -2278,7 +2300,7 @@ function vMCad(){
   const C=UI.cad||{},fora=(a,b)=>(b.ativo-a.ativo)||porNome(a,b);
   const ps=M.pessoas.slice().sort(fora),ms=M.mats.slice().sort(fora);
   const editP=C.k==='pes'?(C.id==='novo'?null:M.pessoas.find(p=>p.id===C.id)):undefined,editM=C.k==='mat'?(C.id==='novo'?null:M.mats.find(m=>m.id===C.id)):undefined;
-  const lim=v=>v!=null?un(v):'—';
+  const lim=v=>v!=null?un(v):'—',cf=temFotos();
   return `<div class="hrow"><h1 class="h1">Cadastros</h1></div>
   <input id="cad-busca" class="busca cadbusca" type="search" placeholder="Buscar pessoa ou material" aria-label="Buscar pessoa ou material" autocomplete="off" value="${esc(UI.cadBusca||'')}"><p class="semnada" id="cad-nada" hidden>Nada com esse nome.</p>
   <section class="bloco"><div class="bhead"><h2 class="h2">Pessoas · ${M.pessoas.filter(p=>p.ativo).length}</h2>${C.k==='pes'?'':'<button class="btn ghost" data-act="cadpes" data-id="novo">Adicionar pessoa</button>'}</div>
@@ -2287,7 +2309,7 @@ function vMCad(){
   <section class="bloco"><div class="bhead"><h2 class="h2">Materiais · ${M.mats.filter(m=>m.ativo).length}</h2>${C.k==='mat'?'':'<button class="btn ghost" data-act="cadmat" data-id="novo">Novo material</button>'}</div>
     ${editM!==undefined?formMat(editM):''}
     <div class="tb tbmat"><div class="tr th"><span>Material</span><span class="x">Código</span><span class="x">Tipo</span><span class="n x">Mínimo</span><span class="n x">Máximo</span><span></span></div>
-    ${ms.filter(m=>!(C.k==='mat'&&C.id===m.id)).map(m=>`<div class="tr${m.ativo?'':' off'}" data-q="${esc(semAc(m.nome+' '+(m.codigo==null?'':m.codigo)))}"><span class="tn">${esc(m.nome)}<small class="so-cel">${m.codigo!=null?'código '+m.codigo+' · ':''}${TIPOM[m.tipo]} · ${m.min!=null?'mínimo '+un(m.min):'sem mínimo'}${m.max!=null?' · máximo '+un(m.max):''}</small>${m.ativo?'':'<small>arquivado</small>'}</span><span class="x">${m.codigo!=null?m.codigo:'—'}</span><span class="x">${TIPOM[m.tipo]}</span><span class="n x">${lim(m.min)}</span><span class="n x">${lim(m.max)}</span><span class="ac"><button class="link" data-act="cadmat" data-id="${m.id}">Editar</button></span></div>`).join('')}</div></section>`;
+    ${ms.filter(m=>!(C.k==='mat'&&C.id===m.id)).map(m=>`<div class="tr${m.ativo?'':' off'}" data-q="${esc(semAc(m.nome+' '+(m.codigo==null?'':m.codigo)))}"><span class="${cf?'tnf':'tn'}">${cf?fotoMini(m,'cad')+'<span class="tn">':''}${esc(m.nome)}<small class="so-cel">${m.codigo!=null?'código '+m.codigo+' · ':''}${TIPOM[m.tipo]} · ${m.min!=null?'mínimo '+un(m.min):'sem mínimo'}${m.max!=null?' · máximo '+un(m.max):''}</small>${m.ativo?'':'<small>arquivado</small>'}${cf?'</span>':''}</span><span class="x">${m.codigo!=null?m.codigo:'—'}</span><span class="x">${TIPOM[m.tipo]}</span><span class="n x">${lim(m.min)}</span><span class="n x">${lim(m.max)}</span><span class="ac"><button class="link" data-act="cadmat" data-id="${m.id}">Editar</button></span></div>`).join('')}</div></section>`;
 }
 /* ---------- Usuários e acessos: pessoas em colunas ---------- */
 const nivelCurto=(it,v)=>v==='editar'?(it.k==='mat.pedir'?'Pede':it.k==='mat.excluir'?'Exclui':it.k==='mat.repor'?'Solicita':'Altera'):v==='ver'?'Vê':'Não acessa';
