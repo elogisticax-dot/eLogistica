@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://irbdmpuhajxspbrvqzre.supabase.co; connect-src 'self' https://irbdmpuhajxspbrvqzre.supabase.co wss://irbdmpuhajxspbrvqzre.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://irbdmpuhajxspbrvqzre.supabase.co; connect-src 'self' https://irbdmpuhajxspbrvqzre.supabase.co wss://irbdmpuhajxspbrvqzre.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; frame-src 'none'; worker-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" id="cor-barra" content="#E9EDF1">
 <meta name="apple-mobile-web-app-title" content="eLogística">
@@ -74,7 +74,7 @@ button{cursor:pointer}
 .bdg{margin-left:auto;min-width:24px;text-align:center;font:600 12px/1.6 var(--f-mono);padding:0 7px;border-radius:999px;background:var(--bdg-bg);color:var(--bdg-ink)}
 .railfoot{margin-top:auto;padding-top:14px;border-top:1px solid var(--rail-cell)}
 .quem{margin:0 0 8px 4px;font-size:12px;color:var(--rail-dim)}.quem b{color:var(--rail-muted);font-weight:600}
-.sist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.sist{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:4px}
 .sist button{border:0;background:none;color:var(--rail-muted);border-radius:10px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:500}
 .sist button:hover,.sist button[aria-current="page"]{background:var(--rail-cell);color:var(--rail-text)}
 .sist button[aria-current="page"] .ico{color:var(--rail-accent)}
@@ -155,6 +155,14 @@ textarea.copyfb{width:100%;min-height:140px;border:1px solid var(--line);border-
 .lform input{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--paper);width:100%}
 .lform input:focus{border-color:var(--ok);outline:none;box-shadow:0 0 0 3px var(--ok-tint)}
 .lsenha{position:relative}
+.avdlg .bsh{display:flex;align-items:center;gap:10px}.avdlg .bsh .ico{width:20px;height:20px;color:var(--ok)}
+.avok{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ok);margin:0}.avok .ico{width:20px;height:20px}
+.avac{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:6px 0 2px}
+.avpassos{margin:0;padding-left:22px;line-height:1.55}.avpassos li{margin:6px 0}
+.avmsg{margin:4px 0 0;padding:10px 12px;border-radius:10px;background:var(--ground);font-size:14px}
+.avconv{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:14px;padding:12px 16px;margin-bottom:4px}
+.avconv>.ico{width:22px;height:22px;color:var(--ok);flex:none}.avconv p{margin:0;flex:1;min-width:200px;font-size:14px;line-height:1.45}
+@media (max-width:860px){.avconv .btn{flex:1}}
 .infolog{margin:-4px 0 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
 .infolog summary{display:flex;align-items:center;gap:10px;padding:12px 16px;min-height:44px;cursor:pointer;font-weight:600;list-style:none}
 .infolog summary::-webkit-details-marker{display:none}.infolog summary small{font-weight:400;color:var(--muted)}
@@ -1003,7 +1011,8 @@ const ICO={
  traco:'<path d="M7 12h10"/>',
  cadeado:'<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
  foto:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 17-5-5-8 7"/>',
- setas:'<path d="M7.5 20V4M4 7.5 7.5 4 11 7.5M16.5 4v16M13 16.5l3.5 3.5 3.5-3.5"/>'
+ setas:'<path d="M7.5 20V4M4 7.5 7.5 4 11 7.5M16.5 4v16M13 16.5l3.5 3.5 3.5-3.5"/>',
+ sino:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/>'
 };
 const ic=(n,c)=>`<svg class="ico${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICO[n]||''}</svg>`;
 const pad=n=>String(n).padStart(2,'0');
@@ -1053,8 +1062,8 @@ function temaEscuro(){const a=document.documentElement.getAttribute('data-theme'
 function navBtn(v,t,i,al,n){return `<button data-act="go" data-v="${v}" ${UI.view===v||(al||[]).indexOf(UI.view)>=0?'aria-current="page"':''}>${ic(i)}<span>${t}</span>${n?`<b class="bdg">${n}</b>`:''}</button>`}
 function vTop(){
   /* quem não tem Cadastros nem Acessos: o menu teria só Modo escuro e Sair, então eles ficam direto no topo */
-  if(logado&&!permitido('m-cad')&&!permitido('s-acessos'))return `<header class="mtop"><div class="logo"><span>e</span>Logística</div><div class="row"><button class="link" data-act="tema" aria-label="${temaEscuro()?'Modo claro':'Modo escuro'}">${ic(temaEscuro()?'sol':'lua')}</button><button class="link" data-act="sair">${ic('sair')}<span>Sair</span></button></div></header>`;
-  return `<header class="mtop"><div class="logo"><span>e</span>Logística</div><div class="row"><button class="link" data-act="menu" aria-expanded="${!!UI.menu}">${ic(UI.menu?'fechar':'menu')}<span>${UI.menu?'Fechar':'Menu'}</span></button></div>${UI.menu?`<nav class="mmenu" aria-label="Menu"><button data-act="go" data-v="m-cad">${ic('cad')}Cadastros</button><button data-act="go" data-v="s-acessos">${ic('usuarios')}Usuários e acessos</button><button data-act="tema">${ic(temaEscuro()?'sol':'lua')}${temaEscuro()?'Modo claro':'Modo escuro'}</button><button data-act="sair">${ic('sair')}Sair${PERF&&PERF.nome?' ('+esc(PERF.nome)+')':''}</button></nav>`:''}</header>`}
+  if(logado&&!permitido('m-cad')&&!permitido('s-acessos'))return `<header class="mtop"><div class="logo"><span>e</span>Logística</div><div class="row">${recebeAvisos()?`<button class="link" data-act="avabre" aria-label="Avisos no celular">${ic('sino')}</button>`:''}<button class="link" data-act="tema" aria-label="${temaEscuro()?'Modo claro':'Modo escuro'}">${ic(temaEscuro()?'sol':'lua')}</button><button class="link" data-act="sair">${ic('sair')}<span>Sair</span></button></div></header>`;
+  return `<header class="mtop"><div class="logo"><span>e</span>Logística</div><div class="row"><button class="link" data-act="menu" aria-expanded="${!!UI.menu}">${ic(UI.menu?'fechar':'menu')}<span>${UI.menu?'Fechar':'Menu'}</span></button></div>${UI.menu?`<nav class="mmenu" aria-label="Menu"><button data-act="go" data-v="m-cad">${ic('cad')}Cadastros</button><button data-act="go" data-v="s-acessos">${ic('usuarios')}Usuários e acessos</button>${recebeAvisos()?`<button data-act="avabre">${ic('sino')}Avisos no celular</button>`:''}<button data-act="tema">${ic(temaEscuro()?'sol':'lua')}${temaEscuro()?'Modo claro':'Modo escuro'}</button><button data-act="sair">${ic('sair')}Sair${PERF&&PERF.nome?' ('+esc(PERF.nome)+')':''}</button></nav>`:''}</header>`}
 /* Tira tab e quebra de linha e impede que a planilha leia o texto como fórmula */
 const celula=c=>{c=String(c).replace(/[\t\r\n]+/g,' ').trim();return /^-?\d+([.,]\d+)?$/.test(c)?c:/^[=+\-@]/.test(c)?"'"+c:c};
 function vEntrar(){
@@ -1071,8 +1080,8 @@ function render(){
   if(UI.view==='entrar'){app.innerHTML=vEntrar();return}
   const wide=(UI.view==='m-rel'&&(UI.mrtab==='movs'||UI.mrtab==='peds'))||UI.view==='m-cad'||UI.view==='s-acessos';
   const corpo=UI.view==='s-acessos'?vAcessos():vMat();
-  app.innerHTML=`<div class="app">${vMRail()}<main class="main" id="main" tabindex="-1">${vTop()}<div class="wrap${wide?' wide':''}">${corpo}</div></main>${vMTabs()}</div>${UI.repf&&M.pronto?vRepDialog():''}${UI.fotoAmp&&M.pronto?vFotoDialog():''}${UI.relesc&&UI.view==='m-rel'&&M.pronto?vRelEscolha():''}${UI.selesc?vSelEscolha():''}${acJanela()?vAcDialog():''}`;
-  document.body.classList.toggle('travada',!!(UI.repf&&M.pronto)||!!(UI.fotoAmp&&M.pronto)||acJanela());
+  app.innerHTML=`<div class="app">${vMRail()}<main class="main" id="main" tabindex="-1">${vTop()}<div class="wrap${wide?' wide':''}">${corpo}</div></main>${vMTabs()}</div>${UI.repf&&M.pronto?vRepDialog():''}${UI.fotoAmp&&M.pronto?vFotoDialog():''}${UI.relesc&&UI.view==='m-rel'&&M.pronto?vRelEscolha():''}${UI.selesc?vSelEscolha():''}${UI.avisos?vAvisosDialog():''}${acJanela()?vAcDialog():''}`;
+  document.body.classList.toggle('travada',!!(UI.repf&&M.pronto)||!!(UI.fotoAmp&&M.pronto)||!!UI.avisos||acJanela());
   {const c=document.getElementById('cor-barra');if(c)c.setAttribute('content',temaEscuro()?'#0E1116':'#E9EDF1')}
   if(UI.view==='m-cad'&&UI.cadBusca)filtraCad();
   {const t=document.getElementById('toast');if(t&&!t.hidden)sobeToast(t)}
@@ -1114,6 +1123,73 @@ const un=n=>Number(n||0).toLocaleString('pt-BR');
 const semAc=s=>String(s==null?'':s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const porNome=(a,b)=>a.nome.localeCompare(b.nome,'pt-BR');
 const uid=()=>(window.crypto&&typeof crypto.randomUUID==='function')?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});
+/* ---------- Avisos no celular e no computador (notificações) ---------- */
+const recebeAvisos=()=>logado&&!!PERF&&pode('mat.painel','editar');
+const avSuporta=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&window.isSecureContext;
+const ehIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const instalado=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ehCelular=()=>/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||ehIOS();
+function nomeAparelho(){const u=navigator.userAgent,so=/Android/.test(u)?'Android':/iPad/.test(u)||(ehIOS()&&!/iPhone/.test(u))?'iPad':/iPhone|iPod/.test(u)?'iPhone':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':'Computador';
+  const nv=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/SamsungBrowser/.test(u)?'Samsung':/Chrome\//.test(u)?'Chrome':/Firefox\//.test(u)?'Firefox':/Safari\//.test(u)?'Safari':'navegador';return so+' · '+nv}
+const b64u=t=>{const p='='.repeat((4-t.length%4)%4),r=atob((t+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+const mesmaChave=(sub,k)=>{try{const a=new Uint8Array(sub.options.applicationServerKey),b=b64u(k);return a.length===b.length&&a.every((x,i)=>x===b[i])}catch(e){return false}};
+async function avInscricao(){if(!avSuporta())return null;const reg=await navigator.serviceWorker.getRegistration();return reg?reg.pushManager.getSubscription():null}
+/* em que pé está este aparelho */
+async function avEstado(){
+  if(ehIOS()&&!instalado())return 'ios-instalar';
+  if(!avSuporta())return 'sem-suporte';
+  if(Notification.permission==='denied')return 'bloqueado';
+  try{const s=await avInscricao();
+    /* pergunta ao banco mesmo sem inscrição: assim sabe se a consulta 37 já foi rodada */
+    const r=await sb.rpc('app_push_tenho',{p_endpoint:s?s.endpoint:''});
+    if(r.error)return r.error.code==='PGRST202'?'falta-banco':'desligado';return s&&r.data?'ligado':'desligado'}catch(e){return 'desligado'}}
+async function avErroFuncao(r){let m=r.data&&r.data.erro;if(!m&&r.error){const c=r.error.context;
+  if(r.error.name==='FunctionsFetchError'||(c&&c.status===404))return 'A função "avisos" ainda não foi publicada no Supabase.';
+  try{if(c&&typeof c.json==='function'){const j=await c.json();m=j&&j.erro}}catch(e){}
+  if(!m)m='A função "avisos" deu erro. Tente de novo.'}return m}
+async function avLigar(){
+  const A=UI.avisos;
+  /* a pergunta do navegador tem que vir direto do toque, antes de qualquer espera */
+  const perm=await Notification.requestPermission();
+  if(perm!=='granted'){A.estado=perm==='denied'?'bloqueado':'desligado';A.msg=perm==='denied'?'':'Para ligar, toque em "Permitir" quando o navegador perguntar.';return}
+  const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+  const k=await sb.functions.invoke('avisos',{body:{acao:'chave'}});
+  if(k.error||!k.data||!k.data.chave)throw new Error(await avErroFuncao(k));
+  let sub=await reg.pushManager.getSubscription();
+  if(sub&&!mesmaChave(sub,k.data.chave)){await sub.unsubscribe();sub=null}
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(k.data.chave)});
+  const j=sub.toJSON();
+  const r=await sb.rpc('app_push_salvar',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_aparelho:nomeAparelho()});
+  if(r.error)throw new Error(r.error.code==='PGRST202'?'Falta rodar no Supabase a consulta 37 (avisos).':r.error.message);
+  A.estado='ligado';UI.avConvite=null;A.msg='Pronto! Este aparelho vai avisar quando chegar pedido ou reposição.';
+}
+async function avDesligar(){const s=await avInscricao();if(s){await sb.rpc('app_push_remover',{p_endpoint:s.endpoint});await s.unsubscribe()}UI.avisos.estado='desligado';UI.avisos.msg='Avisos desligados neste aparelho.'}
+async function avTeste(){const s=await avInscricao();if(!s)throw new Error('Este aparelho não está com os avisos ligados.');
+  const r=await sb.functions.invoke('avisos',{body:{acao:'teste',endpoint:s.endpoint}});
+  if(r.error||!r.data||r.data.erro)throw new Error(await avErroFuncao(r));
+  if(!r.data.enviados)throw new Error('O serviço de avisos do navegador recusou. Desligue e ligue de novo.');
+  UI.avisos.msg='Teste enviado. A notificação deve aparecer em alguns segundos.'}
+/* executa uma ação da janela, mostrando "aguarde" e o erro, se houver */
+async function avFaz(fn){const A=UI.avisos;if(!A||A.ocupado)return;A.ocupado=true;A.msg='';A.err='';const pr=fn();render();
+  try{await pr}catch(e){A.err=(e&&e.message)||'Não deu certo. Tente de novo.'}A.ocupado=false;if(UI.avisos===A){render();focaEm(['.avdlg .btn','.avdlg .link'])}}
+async function avAbre(){UI.avisos={estado:'carregando'};abreJanela(['#av-tit']);const e=await avEstado();if(UI.avisos){UI.avisos.estado=e;render();focaEm(['#av-tit'])}}
+function vAvisosDialog(){const A=UI.avisos,e=A.estado,cel=ehCelular(),aq=cel?'neste celular':'neste computador';
+  const ocup=A.ocupado?' disabled aria-busy="true"':'';
+  let c='';
+  if(e==='carregando')c=`<p class="sub">Verificando este aparelho…</p>`;
+  else if(e==='ligado')c=`<p class="avok">${ic('check')}Avisos ligados ${aq}.</p><p class="sub">Toda vez que chegar um pedido ou uma solicitação de reposição, aparece uma notificação, mesmo com o site fechado.</p>${cel?'':'<p class="note">No computador, o Chrome ou o Edge precisa estar aberto (ou rodando em segundo plano). A aba do eLogística pode estar fechada.</p>'}<div class="avac"><button class="btn"${ocup} data-act="avteste">${A.ocupado?'Enviando…':'Enviar um teste'}</button><button class="link"${ocup} data-act="avdesliga">Desligar ${aq}</button></div>`;
+  else if(e==='desligado')c=`<p class="sub">Receba uma notificação na hora sempre que chegar um <b>pedido</b> ou uma <b>solicitação de reposição</b>, mesmo com o site fechado.</p><div class="avac"><button class="btn"${ocup} data-act="avliga">${A.ocupado?'Ligando…':'Ligar avisos '+aq}</button></div><p class="note">Ligue em cada celular e computador onde quer receber. Você não recebe aviso do que você mesmo anotou.</p>`;
+  else if(e==='ios-instalar')c=`<p class="sub">No iPhone, os avisos só funcionam com o eLogística na <b>tela de início</b>:</p><ol class="avpassos"><li>Toque em <b>Compartilhar</b> (o quadrado com a seta para cima), na barra do Safari.</li><li>Toque em <b>Adicionar à Tela de Início</b> e depois em <b>Adicionar</b>.</li><li>Abra o eLogística pelo ícone novo, entre e volte aqui em <b>Avisos</b>.</li></ol><p class="note">Precisa do iPhone com iOS 16.4 ou mais novo.</p>`;
+  else if(e==='bloqueado')c=`<p class="sub">Este navegador está <b>bloqueando</b> os avisos do eLogística. Para liberar:</p><ul class="avpassos">${ehIOS()?'<li>Abra os <b>Ajustes</b> do iPhone → <b>Notificações</b> → <b>eLogística</b> → ligue <b>Permitir Notificações</b>.</li>':cel?'<li>Toque no ícone ao lado do endereço do site (cadeado ou ajustes) → <b>Permissões</b> → <b>Notificações</b> → <b>Permitir</b>.</li>':'<li>Clique no ícone à esquerda do endereço do site (cadeado ou ajustes) → <b>Notificações</b> → <b>Permitir</b>.</li>'}</ul><div class="avac"><button class="btn ghost" data-act="avrever">Já liberei</button></div>`;
+  else if(e==='falta-banco')c=`<p class="sub">Os avisos ainda não foram ativados no sistema.</p><p class="note">Falta rodar no Supabase a consulta 37 e publicar a função "avisos". ${PERF&&PERF.programador?'O passo a passo está no LEIA-ME que veio com os arquivos.':'Avise o responsável pelo sistema.'}</p>`;
+  else c=`<p class="sub">Este navegador não recebe avisos.</p><p class="note">${cel?'No Android, use o Chrome. No iPhone, use o Safari e coloque o eLogística na tela de início.':'Use o Chrome ou o Edge.'}</p>`;
+  return `<div class="bveu" data-act="avfecha"></div><div class="bsheet bdlg avdlg" role="dialog" aria-modal="true" aria-labelledby="av-tit"><div class="fdtopo"><p class="bsh" id="av-tit" tabindex="-1">${ic('sino')}Avisos ${aq}</p><button type="button" class="dlgx" data-act="avfecha" aria-label="Fechar">${ic('fechar')}</button></div>
+  ${c}${A.err?`<p class="err" role="alert">${esc(A.err)}</p>`:''}${A.msg?`<p class="avmsg" role="status">${esc(A.msg)}</p>`:''}</div>`}
+/* convite no Painel: só para quem recebe, com os avisos desligados neste aparelho, até ligar ou dispensar */
+const KAVD='elog-avisos-dispensado';
+function avConviteChecar(){if(UI.avConvite!==undefined||!recebeAvisos())return;UI.avConvite=null;let d=null;try{d=localStorage.getItem(KAVD)}catch(e){}if(d)return;
+  avEstado().then(e=>{if(e==='desligado'||e==='ios-instalar'){UI.avConvite=e;if(UI.view==='m-painel'&&!ocupado)render()}})}
+const vAvConvite=()=>UI.avConvite&&!UI.avisos?`<div class="avconv">${ic('sino')}<p><b>Quer saber na hora quando chegar pedido?</b> Ligue os avisos ${ehCelular()?'neste celular':'neste computador'}.</p><button class="btn sm" data-act="avabre">Ligar avisos</button><button class="link" data-act="avdispensa">Agora não</button></div>`:'';
 const semTabela=e=>!!e&&(e.code==='42P01'||e.code==='PGRST205'||/does not exist|could not find the table/i.test(e.message||''));
 const fimMes=ym=>{const p=ym.split('-').map(Number);return iso(new Date(p[0],p[1],0))};
 const nomeMes=ym=>{const p=ym.split('-').map(Number);return cap(MESES[p[1]-1])+' de '+p[0]};
@@ -1183,7 +1259,7 @@ function cobre(g){
 const somaQ=a=>a.reduce((s,x)=>s+x.q,0);
 const itens=n=>un(n)+' '+(n===1?'item':'itens');
 
-function railFoot(){const e_=temaEscuro(),cur=UI.view==='s-acessos';return `<div class="railfoot"><nav class="sist" aria-label="Sistema"><button data-act="go" data-v="s-acessos" title="Usuários e acessos" ${cur?'aria-current="page"':''}>${ic('usuarios')}<span>Acessos</span></button><button data-act="tema" title="${e_?'Modo claro':'Modo escuro'}">${ic(e_?'sol':'lua')}<span>${e_?'Claro':'Escuro'}</span></button><button data-act="sair" title="Sair${PERF&&PERF.nome?' ('+esc(PERF.nome)+')':''}">${ic('sair')}<span>Sair</span></button></nav></div>`}
+function railFoot(){const e_=temaEscuro(),cur=UI.view==='s-acessos';return `<div class="railfoot"><nav class="sist" aria-label="Sistema"><button data-act="go" data-v="s-acessos" title="Usuários e acessos" ${cur?'aria-current="page"':''}>${ic('usuarios')}<span>Acessos</span></button>${recebeAvisos()?`<button data-act="avabre" title="Avisos neste computador">${ic('sino')}<span>Avisos</span></button>`:''}<button data-act="tema" title="${e_?'Modo claro':'Modo escuro'}">${ic(e_?'sol':'lua')}<span>${e_?'Claro':'Escuro'}</span></button><button data-act="sair" title="Sair${PERF&&PERF.nome?' ('+esc(PERF.nome)+')':''}">${ic('sair')}<span>Sair</span></button></nav></div>`}
 const ativo=(v,al)=>UI.view===v||(al||[]).indexOf(UI.view)>=0;
 function vMRail(){
   const gs=M.pronto?grupos().length+(M.repos&&pode('mat.painel','ver')?M.repos.filter(r=>r.status==='pendente').length:0):0,bx=M.pronto?M.mats.filter(baixo).length:0;
@@ -1700,6 +1776,13 @@ function cliqueMat(a,b){
     case 'selfecha':fechaSel();return true;
     case 'selop':{const v=b.dataset.v,S=fechaSel();const sel=S&&document.getElementById(S.id);
       if(sel&&sel.value!==v){sel.value=v;sel.dispatchEvent(new Event('change',{bubbles:true}));const bt=document.getElementById('selb-'+S.id);if(bt){bt.querySelector('.selt').textContent=textoSel(document.getElementById(S.id)||sel);focaEm(['#selb-'+S.id])}}return true}
+    case 'avabre':UI.menu=false;avAbre();return true;
+    case 'avfecha':if(!(UI.avisos&&UI.avisos.ocupado))fechaJanela();return true;
+    case 'avliga':avFaz(avLigar);return true;
+    case 'avdesliga':avFaz(avDesligar);return true;
+    case 'avteste':avFaz(avTeste);return true;
+    case 'avrever':if(UI.avisos){UI.avisos.estado='carregando';render();avEstado().then(e=>{if(UI.avisos){UI.avisos.estado=e;render()}})}return true;
+    case 'avdispensa':try{localStorage.setItem(KAVD,'1')}catch(e){}UI.avConvite=null;render();return true;
     case 'relabre':UI.relesc=true;abreJanela(['.rsop.on']);return true;
     case 'relfecha':fechaJanela();return true;
     case 'relesc':UI.mrtab=b.dataset.k;UI.copyfb=false;UI.repoab=null;UI.repomais=false;fechaJanela();scrollTo(0,0);return true;
@@ -2096,8 +2179,8 @@ function porDia(lista,fn){
 }
 /* ---------- Painel de materiais ---------- */
 function vMPainel(){
-  const gs=grupos(),bx=repoLista();
-  let h=`<div class="hrow cta-d"><p class="lbl">Brindes e gráfico</p><div class="row"><button class="btn entrada" data-act="go" data-v="m-entrada">Chegou material</button><button class="btn" data-act="go" data-v="m-anotar">Anotar pedido</button></div></div>
+  const gs=grupos(),bx=repoLista();avConviteChecar();
+  let h=`${vAvConvite()}<div class="hrow cta-d"><p class="lbl">Brindes e gráfico</p><div class="row"><button class="btn entrada" data-act="go" data-v="m-entrada">Chegou material</button><button class="btn" data-act="go" data-v="m-anotar">Anotar pedido</button></div></div>
   <div class="cta-m duo-m"><button class="btn" data-act="go" data-v="m-anotar">Anotar pedido</button><button class="btn entrada" data-act="go" data-v="m-entrada">Chegou material</button></div>`;
   {const ini=HOJE.slice(0,7)+'-01',sm=saidas(ini,HOJE),qs=sm.reduce((t,x)=>t+x.q,0),np=new Set(sm.map(x=>x.pes)).size,ac=M.mats.filter(m=>m.ativo&&m.saldo<=0).length,it=gs.reduce((t,g)=>t+somaQ(g.itens),0);
    const k=(cls,lab,val,sub,act)=>`<${act?'button':'div'} class="kpi${cls?' '+cls:''}"${act||''}><span class="kl">${lab}</span><b class="kv">${val}</b><span class="ks">${sub}${act?' ›':''}</span></${act?'button':'div'}>`;
@@ -2356,7 +2439,7 @@ function go(v){
   if(!logado&&v!=='entrar')v='entrar';
   if(v!=='entrar'&&(VIEWS.indexOf(v)<0||!permitido(v)))v=inicial();
   const de=UI.view;
-  UI.menu=false;UI.repf=null;UI.parc=null;UI.repomais=false;UI.relesc=false;UI.selesc=null;UI.fotoAmp=null;
+  UI.menu=false;UI.repf=null;UI.parc=null;UI.repomais=false;UI.relesc=false;UI.selesc=null;UI.avisos=null;UI.fotoAmp=null;
   /* o aviso de uma tela não segue para a próxima */
   if(v!==de)escondeToast();
   if(v!=='s-acessos'){UI.acf=null;UI.grf=null;UI.acArq=false}
@@ -2483,7 +2566,7 @@ const acJanela=()=>UI.view==='s-acessos'&&AC.pronto&&!!(UI.acf||UI.grf);
    Abrir marca um passo no histórico (o Voltar do celular fecha a janela); fechar devolve o foco a quem abriu. */
 function abreCamada(){try{if(!(history.state&&history.state.camada))history.pushState({camada:1},'',location.hash)}catch(e){}}
 function fechaCamada(){try{if(history.state&&history.state.camada)history.back()}catch(e){}}
-const temCamada=()=>!!(UI.repf||UI.menu||UI.repomais||UI.acf||UI.grf||UI.fotoAmp||UI.relesc||UI.selesc);
+const temCamada=()=>!!(UI.repf||UI.menu||UI.repomais||UI.acf||UI.grf||UI.fotoAmp||UI.relesc||UI.selesc||UI.avisos);
 /* onde o foco volta quando a janela aberta fechar (lista em ordem de preferência) */
 function voltaDaJanela(){
   if(UI.repf)return [`[data-act="reposol"][data-id="${UI.repf.id}"]`,`.mrow[data-row="${UI.repf.id}"] .zsel`];
@@ -2493,9 +2576,10 @@ function voltaDaJanela(){
   if(UI.menu)return ['[data-act="menu"]'];
   if(UI.repomais)return ['[data-act="repomais"]'];
   if(UI.relesc)return ['#m-relbtn'];
+  if(UI.avisos)return ['[data-act="avabre"]'];
   if(UI.selesc)return ['#selb-'+UI.selesc.id];
   return []}
-function limpaJanelas(){UI.repf=null;UI.fotoAmp=null;UI.acf=null;UI.grf=null;UI.repomais=false;UI.menu=false;UI.relesc=false;UI.selesc=null}
+function limpaJanelas(){UI.repf=null;UI.fotoAmp=null;UI.acf=null;UI.grf=null;UI.repomais=false;UI.menu=false;UI.relesc=false;UI.selesc=null;UI.avisos=null}
 /* põe o foco no primeiro seletor que existir na tela */
 function focaEm(ls){for(const q of ls||[]){const b=q&&document.querySelector(q);if(b){if(!/^(BUTTON|INPUT|SELECT|TEXTAREA|A)$/.test(b.tagName)&&!b.hasAttribute('tabindex'))b.tabIndex=-1;b.focus({preventScroll:true});return}}}
 /* abre a janela já marcada no UI: esconde o aviso, marca o histórico, desenha e põe o foco */
@@ -2509,6 +2593,11 @@ window.addEventListener('popstate',()=>{if(UI.posCamada){const f=UI.posCamada;UI
   if(temCamada()){if(acJanela()&&acSujo()){abreCamada();erro('Há mudanças não salvas. Clique em Salvar, ou em Cancelar para descartar.');return}
     const v=voltaDaJanela();limpaJanelas();render();focaEm(v)}});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.indexOf(h)>=0&&h!==UI.view)go(h)});
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.tipo==='aviso'&&logado&&!ocupado&&UI.view.indexOf('s-')!==0&&['m-anotar','m-entrada','m-cad','m-inv','m-pedir'].indexOf(UI.view)<0&&!UI.corr)carregarMat().then(render).catch(()=>{})});
+  /* mantém o arquivo de avisos atualizado */
+  navigator.serviceWorker.getRegistration().then(r=>{if(r)r.update().catch(()=>{})}).catch(()=>{});
+}
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState!=='visible')return;HOJE=iso(new Date());
   if(!logado||ocupado)return;
